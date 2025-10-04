@@ -1,0 +1,115 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Clean Light Theme - Your specified colors only */
+    --background: 0 0% 100%; /* #ffffff */
+    --foreground: 210 28% 15%; /* #2e4052 */
+
+    --card: 0 0% 100%; /* #ffffff */
+    --card-foreground: 210 28% 15%; /* #2e4052 */
+
+    --popover: 0 0% 100%; /* #ffffff */
+    --popover-foreground: 210 28% 15%; /* #2e4052 */
+
+    /* Primary: Orange from your palette */
+    --primary: 16 94% 54%; /* #f05d23 */
+    --primary-foreground: 0 0% 100%; /* #ffffff */
+
+    /* Secondary: Dark blue */
+    --secondary: 210 28% 15%; /* #2e4052 */
+    --secondary-foreground: 0 0% 100%; /* #ffffff */
+
+    --muted: 0 0% 100%; /* White instead of gray */
+    --muted-foreground: 210 28% 15%; /* #2e4052 */
+
+    /* Accent: Orange for highlights */
+    --accent: 16 94% 54%; /* #f05d23 */
+    --accent-foreground: 0 0% 100%; /* #ffffff */
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 28% 90%; /* Light border using secondary color */
+    --input: 0 0% 100%; /* White input background */
+    --ring: 16 94% 54%; /* #f05d23 */
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 210 28% 15%;
+    --sidebar-primary: 16 94% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 100%;
+    --sidebar-accent-foreground: 210 28% 15%;
+    --sidebar-border: 210 28% 90%;
+    --sidebar-ring: 16 94% 54%;
+  }
+
+  .dark {
+    /* Keep dark theme variables but they won't be used */
+    --background: 210 28% 15%;
+    --foreground: 0 0% 100%;
+    --card: 210 28% 15%;
+    --card-foreground: 0 0% 100%;
+    --popover: 210 28% 15%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 16 94% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 210 28% 15%;
+    --muted: 210 28% 20%;
+    --muted-foreground: 0 0% 80%;
+    --accent: 16 94% 54%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 28% 20%;
+    --input: 210 28% 20%;
+    --ring: 16 94% 54%;
+    --sidebar-background: 210 28% 12%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 16 94% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 28% 18%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 210 28% 18%;
+    --sidebar-ring: 16 94% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-white text-foreground font-sans;
+    font-family: 'Inter', 'Satoshi', system-ui, sans-serif;
+  }
+  
+  /* Premium animations and transitions */
+  * {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Ensure buttons are visible */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-primary text-primary bg-white hover:bg-primary hover:text-primary-foreground;
+  }
+}
